@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# lab - builds the practice repos for the Git like a pro course.
+# Runs on macOS (bash 3.2), Linux and Git Bash on Windows. Run "bash lab help".
+set -eu
+unset CDPATH
+
+KIT="$(cd -P "$(dirname "$0")" && pwd)"
+. "$KIT/lib/common.sh"
+
+usage() {
+  cat <<EOF
+Usage: $LAB_CMD <command>
+
+  list                    every lab and Try-it, in course order
+  <lab>                   build a lab from scratch (e.g. reviewable)
+  <lab> --step <n>        build the lab as it looks at the start of step n
+  <lab> --room <n>        rebuild one room of a lab that has rooms (escape-room)
+  <lab> --check           show which of the lab's goals you've met
+  hint <lab> [<step>]     show the hint for a step
+  show <name> [<step>]    print the instructions for a lab or Try-it (one step of a lab)
+  try <name>              build a Try-it repo (e.g. try peek-inside)
+  play                    build (or reset) the playground repo
+  open <lab>              open a lab's folder in VS Code
+  clean [--yes]           delete every folder the kit built (asks first unless --yes)
+  doctor                  check your tools before the course
+  version                 show the kit version
+
+Labs are built under: $(native_path "$(lab_root)")
+EOF
+  lab_home_help
+}
+
+lab_home_help() { # how to build the labs somewhere else (another drive, a locked-down C:)
+  local now=""
+  if [ -n "${LAB_HOME:-}" ]; then now=" (it is set now)"; fi
+  echo "To use another folder, set LAB_HOME$now. Use the same value for every"
+  echo "command, or --check, hint and clean look in the default folder."
+  if is_windows; then
+    cat <<'EOF'
+  Every new terminal (PowerShell or Git Bash):  setx LAB_HOME D:\git-labs
+                                                then close and reopen the terminal (or VS Code)
+  This PowerShell terminal only:                $env:LAB_HOME = 'D:\git-labs'
+  This Git Bash terminal only:                  export LAB_HOME=/d/git-labs
+EOF
+  else
+    cat <<'EOF'
+  This terminal only:   export LAB_HOME=~/projects/git-labs
+  Every new terminal:   add that line to ~/.zshrc (macOS) or ~/.bashrc (Linux)
+EOF
+  fi
+}
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  help|-h|--help|version|--version|doctor) ;;
+  *) if wsl_on_windows_kit; then echo "PROBLEM  $(wsl_advice)" >&2; exit 2; fi ;;
+esac
+
+case "$cmd" in
+  help|-h|--help) usage ;;
+  version|--version) echo "git-like-a-pro kit $KIT_VERSION" ;;
+  list) list_items ;;
+  doctor) . "$KIT/lib/doctor.sh"; run_doctor ;;
+  play) require_git; build_try playground ;;
+  try)
+    [ $# -ge 1 ] || die 1 "Which Try-it? See them all: $LAB_CMD list"
+    case "${2:-}" in
+      "") require_git; build_try "$1" ;;
+      show|--show|--instructions) show_instructions "$1" ;; # read the steps, don't rebuild
+      *) die 1 "Unknown option '$2'. To build it: $LAB_CMD try $1   To read its steps: $LAB_CMD show $1" ;;
+    esac ;;
+  hint)
+    [ $# -ge 1 ] || die 1 "Which lab? Example: $LAB_CMD hint reviewable 2"
+    show_hint "$1" "${2:-}" ;;
+  show)
+    [ $# -ge 1 ] || die 1 "Which lab or Try-it? Example: $LAB_CMD show folder-remote, or $LAB_CMD show conflicts 2"
+    show_instructions "$1" "${2:-}" ;;
+  open)
+    [ $# -ge 1 ] || die 1 "Which lab? Example: $LAB_CMD open reviewable"
+    open_workspace "$1" ;;
+  clean) clean_workspaces "${1:-}" ;;
+  *)
+    require_git
+    slug="$cmd"
+    case "$slug" in -*) die 1 "Unknown option '$slug'. Run: $LAB_CMD help" ;; esac
+    if [ ! -f "$KIT/labs/$slug/setup.sh" ]; then
+      [ -f "$KIT/try/$slug.sh" ] && die 1 "'$slug' is a Try-it. Run: $LAB_CMD try $slug"
+      unknown_name "lab or command" "$slug"
+    fi
+    case "${1:-}" in
+      "") build_lab "$slug" 1 ;;
+      --step)
+        # A room lab has one step (the whole build), so only --step 2 and up get the rooms message.
+        if [ "${2:-}" != 1 ] && [ -n "$( . "$KIT/labs/$slug/setup.sh"; echo "${LAB_ROOMS:-}" )" ]; then
+          die 1 "$slug has rooms, not steps. Build all rooms: $LAB_CMD $slug   Rebuild one room: $LAB_CMD $slug --room <n>"
+        fi
+        [ $# -ge 2 ] || die 1 "Which step? Example: $LAB_CMD $slug --step 2"
+        build_lab "$slug" "$2" ;;
+      --room)
+        [ $# -ge 2 ] || die 1 "Which room? Example: $LAB_CMD $slug --room 3"
+        build_one_room "$slug" "$2" ;;
+      --check) check_lab "$slug" ;;
+      show|--show|--instructions) show_instructions "$slug" "${2:-}" ;; # read it, don't rebuild
+      *) die 1 "Unknown option '$1'. Run: $LAB_CMD help" ;;
+    esac ;;
+esac
