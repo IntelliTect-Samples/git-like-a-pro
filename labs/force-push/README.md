@@ -66,7 +66,7 @@ Alex merged something into `main` while your pull request was open. You don't kn
    git push --force-with-lease --force-if-includes
    ```
 
-   Rejected again, since `--force-if-includes` also checks that what you fetched is actually part of your branch.
+   Rejected again, this time as `(remote ref updated since checkout)`, since `--force-if-includes` also checks that what you fetched is actually part of your branch.
 5. Bring Alex's commit in and push. You don't need to force this time:
 
    ```

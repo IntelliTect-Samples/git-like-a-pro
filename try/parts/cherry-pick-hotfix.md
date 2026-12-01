@@ -28,4 +28,4 @@ bash lab try cherry-pick-hotfix
 
 The message should end with `(cherry picked from commit <hash>)`. "Fix tax rounding" is now on both branches with different hashes, while "Print a receipt" and "Add search" stayed on `main`.
 
-Extra: `git cherry -v main` checks each release commit against `main`, and a `+` means `main` has no such change. Which line starts with `-`, and why?
+Extra: still on `release/1.0`, run `git cherry -v main`. It checks each release commit against `main`, and a `+` means `main` has no such change. Which line starts with `-`, and why?

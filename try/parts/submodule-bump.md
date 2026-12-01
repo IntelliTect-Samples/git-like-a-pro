@@ -44,6 +44,8 @@ There are two folder remotes. `lib.git` is a small library with versions `v1.0` 
    cd ..
    ```
 
+   If the commit fails with "gpg failed to sign the data", your Git signs commits and signing isn't set up: run `git config commit.gpgsign false` in `lib`. The kit turns signing off only in the repos it builds, not in clones you make.
+
    On Windows you may see "LF will be replaced by CRLF". That comes from Git for Windows' line-ending setting and is harmless.
 
 4. The app notices the submodule moved. Commit the new pointer like any other change:

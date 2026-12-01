@@ -30,6 +30,6 @@ The folder holds one repo, `project`. Work from inside it: the ready message's "
 
 The commit hashes should match the ones in `project`, and you'll see `origin/main`. `git remote -v` shows that `origin` is just a folder path.
 
-Extra: commit something in `copy` and `git push`, then `cd ../project` and `git pull usb main`.
+Extra: commit something in `copy` and `git push`, then `cd ../project` and `git pull usb main`. If the commit fails with "gpg failed to sign the data", your Git signs commits and signing isn't set up: run `git config commit.gpgsign false` here. The kit turns signing off only in the repos it builds, not in clones you make.
 
 Why `-b main` in step 1? Without it the clone may warn "remote HEAD refers to nonexistent ref", because the bare repo's HEAD names your default branch, which is often `master`. On Windows, a commit in `copy` may print "LF will be replaced by CRLF". That's harmless and comes from Git for Windows' line-ending setting.

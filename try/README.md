@@ -50,7 +50,7 @@ The folder holds one repo, `project`. Work from inside it: the ready message's "
 
 The commit hashes should match the ones in `project`, and you'll see `origin/main`. `git remote -v` shows that `origin` is just a folder path.
 
-Extra: commit something in `copy` and `git push`, then `cd ../project` and `git pull usb main`.
+Extra: commit something in `copy` and `git push`, then `cd ../project` and `git pull usb main`. If the commit fails with "gpg failed to sign the data", your Git signs commits and signing isn't set up: run `git config commit.gpgsign false` here. The kit turns signing off only in the repos it builds, not in clones you make.
 
 Why `-b main` in step 1? Without it the clone may warn "remote HEAD refers to nonexistent ref", because the bare repo's HEAD names your default branch, which is often `master`. On Windows, a commit in `copy` may print "LF will be replaced by CRLF". That's harmless and comes from Git for Windows' line-ending setting.
 
@@ -104,13 +104,13 @@ bash lab try peek-inside
    git cat-file -p HEAD
    ```
 
-3. Copy the `tree` hash from the output and show that tree:
+3. Copy the hash after `tree` on the first line of the output and show that tree:
 
    ```
    git cat-file -p <tree-hash>
    ```
 
-4. Find the line for `README.md` and show that blob:
+4. Find the line for `README.md` and show that blob. Its hash is the third column, after `blob`:
 
    ```
    git cat-file -p <blob-hash>
@@ -373,7 +373,7 @@ bash lab try ff-only
    git merge --ff-only feature
    ```
 
-   Git refuses with `fatal: Not possible to fast-forward, aborting.` and nothing changes.
+   Git prints a hint about diverging branches, then refuses with `fatal: Not possible to fast-forward, aborting.` and nothing changes.
 
 2. The same with `docs` works, because `main` only has to move forward:
 
@@ -508,7 +508,7 @@ bash lab try cherry-pick-hotfix
 
 The message should end with `(cherry picked from commit <hash>)`. "Fix tax rounding" is now on both branches with different hashes, while "Print a receipt" and "Add search" stayed on `main`.
 
-Extra: `git cherry -v main` checks each release commit against `main`, and a `+` means `main` has no such change. Which line starts with `-`, and why?
+Extra: still on `release/1.0`, run `git cherry -v main`. It checks each release commit against `main`, and a `+` means `main` has no such change. Which line starts with `-`, and why?
 
 ## Undo almost anything
 
@@ -596,7 +596,7 @@ The folder holds the shared remote `origin.git` and your clone `me`. Everything 
 
 "Update tax" is still in the history, with the revert on top of it. Nothing was rewritten, so nobody has to force-push or re-clone.
 
-For one more round, revert the revert with `git revert --no-edit HEAD`. What does `src/price.sh` say now?
+For one more round, revert the revert with `git revert --no-edit HEAD`. What does `src/price.sh` say now? (Recent Git titles that commit `Reapply "Update tax"`; older versions say `Revert "Revert ..."`.)
 
 ### reflog-rescue (3 min, if time)
 
@@ -727,6 +727,8 @@ There are two folder remotes. `lib.git` is a small library with versions `v1.0` 
    cd ..
    ```
 
+   If the commit fails with "gpg failed to sign the data", your Git signs commits and signing isn't set up: run `git config commit.gpgsign false` in `lib`. The kit turns signing off only in the repos it builds, not in clones you make.
+
    On Windows you may see "LF will be replaced by CRLF". That comes from Git for Windows' line-ending setting and is harmless.
 
 4. The app notices the submodule moved. Commit the new pointer like any other change:
@@ -791,7 +793,7 @@ bash lab try submodule-trap
 
    You'll see `HEAD detached from ...`. There's no branch here, because a submodule checkout always starts detached. The log shows the commit that isn't on any remote, and if you switched to `main` now, Git would warn that you're leaving it behind.
 
-4. Put it on a branch and push it so it's safe:
+4. Put it on a branch and push it so it's safe. Create the branch right here, from the detached HEAD: switching to `main` first would leave the commit behind.
 
    ```
    git switch -c round-dollars

@@ -12,7 +12,7 @@ bash lab try ff-only
    git merge --ff-only feature
    ```
 
-   Git refuses with `fatal: Not possible to fast-forward, aborting.` and nothing changes.
+   Git prints a hint about diverging branches, then refuses with `fatal: Not possible to fast-forward, aborting.` and nothing changes.
 
 2. The same with `docs` works, because `main` only has to move forward:
 

@@ -29,4 +29,4 @@ The folder holds the shared remote `origin.git` and your clone `me`. Everything 
 
 "Update tax" is still in the history, with the revert on top of it. Nothing was rewritten, so nobody has to force-push or re-clone.
 
-For one more round, revert the revert with `git revert --no-edit HEAD`. What does `src/price.sh` say now?
+For one more round, revert the revert with `git revert --no-edit HEAD`. What does `src/price.sh` say now? (Recent Git titles that commit `Reapply "Update tax"`; older versions say `Revert "Revert ..."`.)

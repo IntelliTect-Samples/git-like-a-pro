@@ -38,7 +38,7 @@ The `search` branch had two commits that were never merged. Someone deleted it w
 
 You rebased `menu` onto `main`, hit a conflict in `prices.txt` and took your own version. The rebase finished, but the teammate's coffee price rise on `main` is gone from your branch.
 
-**Escape when** `menu` is back exactly as it was before the rebase. For a stretch, redo the rebase afterwards and keep both changes. Both commits touch `prices.txt`, so you'll resolve it twice. Once you've done the stretch, `--check` shows room 3 as not done again, because `menu` no longer matches its old state. That's expected.
+**Escape when** `menu` is back exactly as it was before the rebase. For a stretch, redo the rebase afterwards and keep both changes. Only the first commit conflicts in `prices.txt`, so you'll resolve it once. Once you've done the stretch, `--check` shows room 3 as not done again, because `menu` no longer matches its old state. That's expected.
 
 ## Room 4 - The dropped stash
 

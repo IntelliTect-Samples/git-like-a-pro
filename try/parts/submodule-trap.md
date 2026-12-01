@@ -32,7 +32,7 @@ bash lab try submodule-trap
 
    You'll see `HEAD detached from ...`. There's no branch here, because a submodule checkout always starts detached. The log shows the commit that isn't on any remote, and if you switched to `main` now, Git would warn that you're leaving it behind.
 
-4. Put it on a branch and push it so it's safe:
+4. Put it on a branch and push it so it's safe. Create the branch right here, from the detached HEAD: switching to `main` first would leave the commit behind.
 
    ```
    git switch -c round-dollars

@@ -82,6 +82,10 @@ run_doctor() {
     fi
   done
   echo "  (Labs set their own values for these, so they won't change the exercises.)"
+  if [ "$(git config --get --type=bool commit.gpgsign 2>/dev/null)" = true ]; then
+    warn "commit.gpgsign is on. Repos you clone yourself in a Try-it don't get the labs' override, so commits there fail if signing isn't set up."
+    echo "           If that happens, in that repo: git config commit.gpgsign false"
+  fi
 
   echo
   echo "Workspace folder"

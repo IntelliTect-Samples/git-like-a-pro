@@ -18,13 +18,13 @@ bash lab try peek-inside
    git cat-file -p HEAD
    ```
 
-3. Copy the `tree` hash from the output and show that tree:
+3. Copy the hash after `tree` on the first line of the output and show that tree:
 
    ```
    git cat-file -p <tree-hash>
    ```
 
-4. Find the line for `README.md` and show that blob:
+4. Find the line for `README.md` and show that blob. Its hash is the third column, after `blob`:
 
    ```
    git cat-file -p <blob-hash>

@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+- `lab doctor` warns when your Git signs commits: repos you clone yourself in a Try-it (folder-remote, submodule-bump) don't get the labs' override, and those Try-its now say how to turn it off there.
+- Fixed: escape-room room 3's stretch has one conflict, not two. submodule-trap says to branch from the detached HEAD before switching away. Clearer steps in peek-inside (which hash to copy), ff-only (the hint before the error), cherry-pick-hotfix (run the extra on release/1.0), revert (newer Git says Reapply) and force-push step 2 (the second rejection's message).
 - New labs: force-push (Rebase workflows with Bitbucket), bisect (Finding when and why things changed) and the air-gap capstone (History cleanup, strategies and structure), which needs git-lfs.
 - 26 more Try-its, at least one for every section, plus rerere. `try/README.md` is now generated from `try/parts/` by `bash tests/build-try-readme.sh`.
 - The tool tells you plainly when a lab needs git-lfs and it isn't installed.
