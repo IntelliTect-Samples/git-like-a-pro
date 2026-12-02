@@ -25,7 +25,7 @@ You're on `feature`, which changes the same line as `main`. rerere ("reuse recor
    git rebase --continue
    ```
 
-   This time Git says `Recorded resolution for 'greeting.txt'.`
+   Git opens your editor with the commit message: save and close it (in VS Code, close the tab) or the terminal just waits. This time Git says `Recorded resolution for 'greeting.txt'.`
 
 4. Now pretend you have to do it all again. Undo the rebase and repeat it:
 

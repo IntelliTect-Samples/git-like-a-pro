@@ -11,7 +11,7 @@ Show one with `bash lab hint force-push <step>`.
 ## Step 2 - Alex pushed to your branch
 
 - "stale info" means the server's branch is no longer where your `origin/receipt-totals` says it is. Someone pushed, and nothing was overwritten. That's good.
-- Did you push with a plain `--force-with-lease` after `git fetch` and lose Alex's commit? It's still in `../alex`. Look at it first with `git -C ../alex lg --all`, then rebuild with `bash lab force-push --step 2` and try again. Rebuilding recreates `alex/` too.
+- Did you push with a plain `--force-with-lease` after `git fetch` and lose Alex's commit? It's still in `../alex`. Look at it first with `git -C ../alex lg --all`, then go back to the kit folder (where you first ran `bash lab`) and rebuild with `bash lab force-push --step 2`, and try again. Rebuilding recreates `alex/` too.
 - `git pull --rebase` fetches and then replays your amended commit on top of Alex's commit (`receipt.txt`). Your earlier commits are already on the server, so only the amended commit gets replayed. It now holds just the README note, because its `receipt-notes.txt` part is already on the server and Git drops it. Running `git show --stat` before the pull still shows both files.
 - After the pull your branch contains everything on the server, so a plain `git push` is a fast-forward.
 

@@ -46,7 +46,7 @@ git log --oneline v1.0 -1
    git bisect run bash test.sh
    ```
 
-4. When Git prints "... is the first bad commit", tag it and end the bisect, which puts you back on `main`:
+4. When Git prints "... is the first 'bad' commit", tag it and end the bisect, which puts you back on `main`:
 
    ```
    git tag first-bad <hash>
