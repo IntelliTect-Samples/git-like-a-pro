@@ -19,11 +19,15 @@ EOF2
 # Shared commit-msg hook. Git runs it with the path of the message file as $1.
 # Exit non-zero to stop the commit.
 
-if grep -v '^#' "$1" | grep -qE '[A-Z][A-Z0-9]+-[0-9]+'; then
+subject=$(grep -v '^#' "$1" | grep -m1 .)    # first non-comment, non-blank line
+case "$subject" in
+  Merge*|Revert*|fixup!*|squash!*) exit 0 ;;  # messages Git writes for you
+esac
+if echo "$subject" | grep -qE '^[A-Z][A-Z0-9_]+-[0-9]+\b'; then
   exit 0
 fi
 
-echo "commit-msg hook: add a Jira key like PROJ-123 to your commit message." >&2
+echo "commit-msg hook: start the first line with a Jira key like PROJ-123." >&2
 exit 1
 EOF2
   chmod +x .githooks/commit-msg

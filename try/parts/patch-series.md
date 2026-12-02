@@ -42,4 +42,4 @@ bash lab try patch-series
 
    The author and author date came from the patch. The committer is you and the commit date is now, so the commit object differs and so does its hash.
 
-To go further, run `git show HEAD | git patch-id` from `offline`, then `git -C ../shop show feature | git patch-id`. The first column, the patch ID, matches. The second, the commit, doesn't. `patch-id` hashes only the change, so it spots the same change even when the hashes differ. Rebase and `git cherry` use it to skip changes that are already there.
+To go further, run `git show HEAD | git patch-id` from `offline`, then `git -C ../shop show feature | git patch-id`. The first column, the patch ID, matches. The second, the commit, doesn't. Use Git Bash or PowerShell 7 for this: Windows PowerShell 5.1 adds a byte-order mark when it pipes text, so the IDs don't match. `patch-id` hashes only the change, so it spots the same change even when the hashes differ. Rebase and `git cherry` use it to skip changes that are already there.

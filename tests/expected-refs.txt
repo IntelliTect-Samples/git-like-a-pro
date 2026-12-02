@@ -39,7 +39,7 @@ try-blame-reformat refs/heads/main 49a67d307e5e2af7f005987aaf1cc4e8ed687bac
 try-bundle/shop refs/heads/main 74507d6fe2e9529522bd5fc6309d23131f3aa7c0
 try-cherry-pick-hotfix refs/heads/main f6138a37904ef5061777a8b191a6f00879906547
 try-cherry-pick-hotfix refs/heads/release/1.0 45d22382a234f09e2accce567823c1f9df273ce4
-try-commit-msg-hook refs/heads/main e2a78574649226279075fdb4a991f9e54995a966
+try-commit-msg-hook refs/heads/main 70a8bd390f888ada3c1fc2e4a7060f6646989266
 try-config-origin refs/heads/main e08ec0fab4d029186db1f1ff9616a58f15f60658
 try-detach-and-return refs/heads/main 9c1d40add1b5eec1f15d6820bd1739c287f67e27
 try-ff-only refs/heads/docs a8436c2f196af7171228b69243be21840dcac54f

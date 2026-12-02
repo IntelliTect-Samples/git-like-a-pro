@@ -29,7 +29,7 @@ The repo has a shared hook in `.githooks/commit-msg`, committed like any other f
    git commit -am "Add free shipping idea"
    ```
 
-   The hook prints its message and the commit doesn't happen. `git status` shows your change is still there.
+   The hook prints its message and the commit doesn't happen. It wants the key at the start of the first line, and lets Merge, Revert, fixup! and squash! messages through. `git status` shows your change is still there.
 
 4. Add a key and commit again:
 
